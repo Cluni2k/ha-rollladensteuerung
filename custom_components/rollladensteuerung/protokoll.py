@@ -75,10 +75,11 @@ class Protokoll:
             grenze = (dt_util.now() - timedelta(days=AUFBEWAHRUNG_TAGE)).isoformat(timespec="seconds")
 
             def _kuerzen() -> None:
+                if not self.pfad.exists():
+                    return
                 eintraege = [e for e in self._laden() if e.get("zeit", "") >= grenze]
                 self.pfad.write_text("".join(json.dumps(e, ensure_ascii=False) + "\n" for e in eintraege), "utf-8")
-            if self.pfad.exists():
-                await self.hass.async_add_executor_job(_kuerzen)
+            await self.hass.async_add_executor_job(_kuerzen)
 
     @staticmethod
     def als_zeit(text: str) -> datetime | None:

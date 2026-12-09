@@ -385,7 +385,7 @@ class ZentraleKarte extends HTMLElement {
       <ha-card>
         <div class="kopf">
           <div class="symbol" style="--rgb-farbe: var(--rgb-primary-color, 3,169,244)"><ha-icon icon="mdi:window-shutter-auto"></ha-icon></div>
-          <div class="text"><div class="name titel">${this._config.title || tx(this._hass, "zentrale")}</div>
+          <div class="text"><div class="name titel">${esc(this._config.title || tx(this._hass, "zentrale"))}</div>
             <div class="zustand zeiten"></div></div>
           <button class="rund zahnrad" title="${tx(this._hass, "einstellungen")}"><ha-icon icon="mdi:cog"></ha-icon></button>
         </div>

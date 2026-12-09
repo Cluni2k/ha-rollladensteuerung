@@ -29,10 +29,13 @@ async def _texte(hass: HomeAssistant) -> dict:
     sprache = (hass.config.language or "en").split("-")[0]
     if sprache not in _TEXTE:
         ordner = Path(__file__).parent / "translations"
-        datei = ordner / f"{sprache}.json"
-        if not datei.exists():
-            datei = ordner / "en.json"
-        _TEXTE[sprache] = await hass.async_add_executor_job(lambda: json.loads(datei.read_text("utf-8")))
+
+        def _lesen() -> dict:
+            datei = ordner / f"{sprache}.json"
+            if not datei.exists():
+                datei = ordner / "en.json"
+            return json.loads(datei.read_text("utf-8"))
+        _TEXTE[sprache] = await hass.async_add_executor_job(_lesen)
     return _TEXTE[sprache]
 
 
