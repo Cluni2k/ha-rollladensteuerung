@@ -2,6 +2,16 @@
 
 Alle Änderungen der Rollladensteuerung. / All changes of the shutter control.
 
+## 0.8.2 (2026-12-09)
+
+**Behoben (Review für den HACS-Katalog)**
+- Dateizugriffe (Übersetzungen laden, Protokoll nachts aufräumen) laufen vollständig im Hintergrund statt im Event-Loop.
+- Der Titel der Zentrale-Karte wird maskiert, bevor er ins HTML kommt.
+
+**Fixed (HACS catalog review)**
+- File access (loading translations, nightly log cleanup) now runs entirely in the executor instead of the event loop.
+- The central card's title is escaped before it is inserted into the HTML.
+
 ## 0.8.1 (2026-11-22)
 
 **Neu:** Taste „Lüften“ auf jeder Rollladen-Karte – fährt den Rollladen auf seine eingestellte Lüften-Position (eigenes Symbol, Tooltip mit Position, ausgegraut wenn er schon dort steht).
